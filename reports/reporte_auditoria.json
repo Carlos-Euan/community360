@@ -1,0 +1,87 @@
+{
+  "fecha_ejecucion": "2026-11-26T00:38:28.049803+00:00",
+  "resumen_general": {
+    "archivos_fuente": [
+      "comunidad_virtual_usuarios.csv",
+      "comunidad_virtual_1000_interacciones.csv"
+    ],
+    "total_registros_procesados": 2068,
+    "total_registros_validos": 1275,
+    "total_aislados_cuarentena": 793,
+    "total_duplicados_eliminados": 0
+  },
+  "metricas_usuarios": {
+    "recibidos": 1068,
+    "validos_guardados": 1068,
+    "duplicados_id": 0,
+    "duplicados_alias": 0,
+    "con_consentimiento": 897,
+    "sin_consentimiento": 171,
+    "datos_geograficos_eliminados": 171
+  },
+  "metricas_interacciones": {
+    "recibidos": 1000,
+    "validos_con_integridad": 207,
+    "duplicados_id": 0,
+    "huerfanos_rechazados": 793
+  },
+  "integridad_referencial": {
+    "validacion": "Cada id_usuario de interacción debe existir en usuarios",
+    "interacciones_evaluadas": 1000,
+    "interacciones_vinculadas_exitosamente": 207,
+    "interacciones_huerfanas_en_cuarentena": 793,
+    "tasa_integridad_referencial_porcentaje": 20.7
+  },
+  "cumplimiento_privacidad_rgpd": {
+    "regla": "Si consentimiento_datos es false, eliminar país, estado, ciudad, latitud, longitud y zona_horaria.",
+    "usuarios_anonimizados": 171,
+    "atributos_afectados": [
+      "pais",
+      "estado",
+      "ciudad",
+      "latitud",
+      "longitud",
+      "zona_horaria"
+    ],
+    "estado": "CUMPLIDO_ESTRICTAMENTE"
+  },
+  "carga_astra_db": {
+    "endpoint": "https://f4a919a0-c830-4bb0-96ea-6082b2e21de3-us-east-2.apps.astra.datastax.com",
+    "keyspace": "community360",
+    "investigacion_limite_count_documents": {
+      "resultado_api_countDocuments": 1000,
+      "resultado_real_paginado": 1068,
+      "explicacion": "Data API tiene límite de 1 000 registros para countDocuments por diseño. El recorrido completo por cursor confirma los documentos reales."
+    },
+    "colecciones": {
+      "usuarios": {
+        "esperados": 1068,
+        "verificados_en_db": 1068,
+        "ids_faltantes": 0,
+        "estado": "VERIFICADO_EXITOSO"
+      },
+      "interacciones": {
+        "esperados": 207,
+        "verificados_en_db": 207,
+        "ids_faltantes": 0,
+        "estado": "VERIFICADO_EXITOSO"
+      }
+    },
+    "auditoria_privacidad_rgpd": {
+      "total_usuarios_sin_consentimiento": 171,
+      "usuarios_auditados": 171,
+      "campos_verificados": [
+        "pais",
+        "estado",
+        "ciudad",
+        "latitud",
+        "longitud",
+        "zona_horaria"
+      ],
+      "violaciones_detectadas": 0,
+      "interacciones_con_geografia_no_autorizada": 0,
+      "tasa_cumplimiento": "100.0%",
+      "estado": "CUMPLIMIENTO_TOTAL"
+    }
+  }
+}

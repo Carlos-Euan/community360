@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0f172e">
+  <title>COMMUNITY 360 | Acceso Administrativo</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/app.css?v=6">
+  <script src="/static/login.js?v=6" defer></script>
+</head>
+<body class="login-page">
+  <aside class="login-visual">
+    <img class="login-hero-bg" src="/static/images/login-hero.jpg" alt="" aria-hidden="true">
+    <div class="login-visual-overlay" aria-hidden="true"></div>
+
+    <div class="login-top-bar">
+      <a class="login-brand" href="/login" aria-label="COMMUNITY 360">
+        <span class="login-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M29.7 13.2a11.2 11.2 0 1 0 0 13.6" stroke="currentColor" stroke-width="4.3" stroke-linecap="round"/>
+            <path d="M24.7 16a6.1 6.1 0 1 0 0 8" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" opacity=".6"/>
+            <circle cx="29.2" cy="20" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>COMMUNITY<span>360</span></span>
+      </a>
+      <span class="login-cloud-badge"><i class="live-dot-mint"></i>DataStax Astra DB · En línea</span>
+    </div>
+
+    <div class="login-visual-copy">
+      <span class="login-visual-kicker">PLATAFORMA EJECUTIVA · API REST + WEBSOCKETS</span>
+      <h1>Analítica viva<br>para tu <span>comunidad.</span></h1>
+      <p>Monitorea participación, mapa geográfico de miembros activos, sentimiento, tendencias y cumplimiento RGPD en tiempo real sobre Apache Cassandra en la nube.</p>
+
+      <figure class="login-showcase-frame">
+        <img src="/static/images/login-showcase.jpg" alt="Vista ilustrativa de arquitectura analítica en la nube">
+        <figcaption>
+          <span><strong>1,068</strong> perfiles verificados</span>
+          <span><strong>207</strong> eventos íntegros</span>
+          <span><strong>100%</strong> privacidad RGPD</span>
+        </figcaption>
+      </figure>
+
+      <div class="login-role-card">
+        <div class="login-role-head">
+          <strong>Acceso Exclusivo: Administrador</strong>
+          <span class="role-chip-admin">Panel Directivo + API REST CRUD</span>
+        </div>
+        <p>Inicia sesión con tu cuenta autorizada para visualizar el tablero ejecutivo completo, el mapa interactivo de usuarios activos y sincronizar altas, cambios y bajas en vivo desde Postman.</p>
+      </div>
+    </div>
+
+    <footer class="login-visual-footer">
+      <div class="login-tech-pill">
+        <span class="source-dot"></span>
+        <span>FastAPI · Apache Cassandra · Cifrado scrypt · Sesiones firmadas</span>
+      </div>
+    </footer>
+  </aside>
+
+  <main class="login-content">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="login-card-header">
+        <img class="login-emblem-img" src="/static/images/auth-emblem.jpg" alt="Emblema de autenticación segura">
+        <div>
+          <p id="auth-eyebrow" class="eyebrow">ACCESO EXCLUSIVO · ADMINISTRACIÓN</p>
+          <h2 id="login-title">Inicia sesión</h2>
+        </div>
+      </div>
+      <p id="auth-description" class="muted">Ingresa con tu cuenta de administrador autorizada para abrir el panel ejecutivo.</p>
+
+      <form id="login-form">
+        <label for="username">Usuario administrador</label>
+        <div class="login-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+          <input id="username" name="username" autocomplete="username" placeholder="Ej. admin2" required maxlength="120">
+        </div>
+
+        <label for="password">Contraseña</label>
+        <div class="login-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required maxlength="128">
+          <button class="password-toggle" type="button" data-password-toggle aria-controls="password" aria-label="Mostrar contraseña" aria-pressed="false">Mostrar</button>
+        </div>
+
+        <p id="login-error" class="error-message" role="alert" hidden></p>
+        <button class="primary-button" type="submit">
+          <span>Ingresar al panel</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </form>
+
+      <p class="privacy-note">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+        Acceso exclusivo para administradores verificados con hash scrypt en Astra DB.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

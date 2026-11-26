@@ -1,0 +1,16 @@
+# Dependencias y entorno
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# IDE y editores
+.vscode/
+.idea/
+*.swp

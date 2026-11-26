@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1120">
+  <title>COMMUNITY 360 | Panel Ejecutivo Admin</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/admin.css?v=6">
+  <script src="/static/admin.js?v=8" defer></script>
+</head>
+<body class="exec-body">
+  <div class="exec-layout">
+    <aside class="exec-sidebar" aria-label="Menú principal">
+      <div class="exec-brand-wrap">
+        <a class="exec-brand" href="/dashboard">
+          <span class="exec-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M29.7 13.2a11.2 11.2 0 1 0 0 13.6" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/><circle cx="29.2" cy="20" r="3" fill="currentColor"/></svg>
+          </span>
+          <div>
+            <strong>COMMUNITY 360</strong>
+            <small>Dirección &amp; Analítica</small>
+          </div>
+        </a>
+      </div>
+
+      <nav class="exec-nav" role="tablist">
+        <button class="exec-nav-btn is-active" type="button" data-ops-tab="records">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>
+          <span>Panorama y Gráficas</span>
+        </button>
+        <button class="exec-nav-btn" type="button" data-ops-tab="map" id="nav-map-btn">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          <span>Mapa de Activos</span>
+        </button>
+        <button class="exec-nav-btn" type="button" data-ops-tab="privacy">
+          <svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z"/><path d="m9.5 12 1.8 1.8 3.5-3.8"/></svg>
+          <span>Privacidad y Padrón</span>
+        </button>
+        <button class="exec-nav-btn" type="button" data-ops-tab="signals">
+          <svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M7 15v-4m5 4V6m5 9v-6"/></svg>
+          <span>Tendencias y Horarios</span>
+        </button>
+      </nav>
+
+      <div class="exec-sidebar-footer">
+        <div class="exec-profile-card">
+          <span id="ops-avatar" class="exec-avatar" aria-hidden="true">A</span>
+          <div class="exec-profile-meta">
+            <strong id="ops-user-label">Administrador</strong>
+            <span>Rol Admin · API CRUD + WS</span>
+          </div>
+        </div>
+        <button id="ops-logout" class="exec-logout-btn" type="button">
+          <svg viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/><path d="M15 16l4-4-4-4m4 4H9"/></svg>
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="exec-workspace">
+      <header class="exec-topbar">
+        <div class="exec-search-box" role="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="ops-global-search" type="search" placeholder="Buscar miembro, tema, etiqueta, canal, mensaje o ciudad visible…" autocomplete="off">
+        </div>
+        <div class="exec-topbar-actions">
+          <span id="ops-ws-status" class="exec-live-pill"><i class="exec-live-dot"></i><span>En vivo</span></span>
+          <span id="ops-last-sync" class="exec-sync-time">Sincronizando…</span>
+          <button id="ops-sync-btn" class="exec-primary-btn" type="button">
+            <svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+            <span>Actualizar</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="exec-main">
+        <p id="ops-error" class="exec-error" role="alert" hidden></p>
+
+        <!-- Hero Ejecutivo -->
+        <section class="exec-hero">
+          <div class="exec-hero-copy">
+            <span class="exec-pill-tag">PANEL EJECUTIVO · ADMINISTRACIÓN CLOUD</span>
+            <h1>Visión Estratégica de la Comunidad</h1>
+            <p id="exec-hero-summary">Cargando métricas reales desde DataStax Astra DB…</p>
+            <div class="exec-hero-actions">
+              <button class="exec-btn exec-btn-accent" type="button" id="ops-open-map-hero">Explorar mapa de activos</button>
+            </div>
+          </div>
+          <div class="exec-hero-visual">
+            <img src="/static/images/dashboard-hero.jpg" alt="Visualización ejecutiva de analítica en la nube">
+          </div>
+        </section>
+
+        <!-- 4 Tarjetas KPI Coherentes con la Problemática y Fase 6 -->
+        <section class="exec-kpi-grid" aria-label="Indicadores clave">
+          <button class="exec-kpi-card" type="button" id="ops-kpi-users">
+            <span class="exec-kpi-label">Miembros registrados</span>
+            <strong class="exec-kpi-value" id="m-users">0</strong>
+            <small class="exec-kpi-sub" id="m-users-sub">Cargando participación…</small>
+          </button>
+          <button class="exec-kpi-card" type="button" id="ops-kpi-inter">
+            <span class="exec-kpi-label">Interacciones íntegras</span>
+            <strong class="exec-kpi-value" id="m-inter">0</strong>
+            <small class="exec-kpi-sub" id="m-inter-sub">Cargando reacciones y cuarentena…</small>
+          </button>
+          <button class="exec-kpi-card is-amber" type="button" id="ops-kpi-risk">
+            <span class="exec-kpi-label">En riesgo de abandono</span>
+            <strong class="exec-kpi-value" id="m-active-risk">0</strong>
+            <small class="exec-kpi-sub" id="m-risk-pct">Evaluando retención…</small>
+          </button>
+          <button class="exec-kpi-card is-emerald" type="button" id="ops-kpi-rgpd">
+            <span class="exec-kpi-label">Privacidad RGPD</span>
+            <strong class="exec-kpi-value" id="m-rgpd">0</strong>
+            <small class="exec-kpi-sub" id="m-quarantine">Registros validados</small>
+          </button>
+        </section>
+
+        <!-- APARTADO 1: Panorama, Gráficas y Actividad -->
+        <section class="exec-tab-panel" id="tab-records">
+          <div class="exec-charts-quad" id="admin-console">
+            <article class="exec-card">
+              <div class="exec-card-head">
+                <div>
+                  <span class="exec-kicker">GRÁFICA DE BARRAS</span>
+                  <h2>Canales de participación</h2>
+                </div>
+                <span class="exec-badge-soft">Clic filtra</span>
+              </div>
+              <div id="exec-overview-channels" class="exec-bar-list"></div>
+            </article>
+
+            <article class="exec-card">
+              <div class="exec-card-head">
+                <div>
+                  <span class="exec-kicker">GRÁFICA DE DONA</span>
+                  <h2>Clima de conversaciones</h2>
+                </div>
+                <span class="exec-badge-soft" id="exec-avg-sent-badge">Promedio 0.00</span>
+              </div>
+              <div class="exec-donut-wrap">
+                <div id="exec-sentiment-donut" class="exec-donut" aria-label="Distribución de sentimiento">
+                  <div class="exec-donut-center">
+                    <strong id="exec-donut-pct">0%</strong>
+                    <span>positivo</span>
+                  </div>
+                </div>
+                <div id="exec-sentiment-legend" class="exec-donut-legend"></div>
+              </div>
+            </article>
+
+            <article class="exec-card">
+              <div class="exec-card-head">
+                <div>
+                  <span class="exec-kicker">RETENCIÓN Y EVENTOS</span>
+                  <h2>Estatus del padrón y actividad</h2>
+                </div>
+                <span class="exec-badge-soft" id="exec-events-badge">0 eventos</span>
+              </div>
+              <div id="exec-status-bars" class="exec-bar-list exec-mb-10"></div>
+              <p class="exec-muted-note" id="exec-retention-note">Cargando resumen de retención y eventos…</p>
+            </article>
+
+            <article class="exec-card">
+              <div class="exec-card-head">
+                <div>
+                  <span class="exec-kicker">TIEMPO REAL (/WS)</span>
+                  <h2>Novedades recientes</h2>
+                </div>
+                <button id="ops-clear-ws" class="exec-btn" type="button">Limpiar</button>
+              </div>
+              <div id="ws-event-feed" class="exec-live-feed" aria-live="polite">
+                <div class="exec-muted-note">Esperando actualizaciones en tiempo real…</div>
+              </div>
+            </article>
+          </div>
+
+          <article class="exec-card">
+            <div class="exec-card-head">
+              <div>
+                <span class="exec-kicker">HISTORIAL DE INTERACCIONES</span>
+                <h2>Actividad reciente de la comunidad</h2>
+              </div>
+              <span class="exec-count-pill" id="ops-inter-count">0 registros</span>
+            </div>
+            <div id="exec-active-filters" class="exec-pills-wrap exec-mb-10" hidden></div>
+            <div class="exec-filters-bar">
+              <input id="f-inter-q" class="exec-input" type="search" placeholder="Filtrar por autor, tema, texto o etiqueta…">
+              <select id="f-inter-channel" class="exec-select"><option value="">Todos los canales</option></select>
+              <select id="f-inter-device" class="exec-select"><option value="">Todos los dispositivos</option></select>
+              <select id="f-inter-sentiment" class="exec-select">
+                <option value="">Todo clima</option>
+                <option value="positivo">Positivo</option>
+                <option value="neutral">Neutral</option>
+                <option value="negativo">Requiere atención</option>
+              </select>
+              <button id="f-inter-reset" class="exec-btn" type="button">Restablecer</button>
+            </div>
+            <div class="exec-table-wrap">
+              <table class="exec-table">
+                <thead>
+                  <tr><th>Autor</th><th>Fecha</th><th>Canal y medio</th><th>Tema y resumen</th><th>Clima</th><th>Reacciones</th><th>Acción</th></tr>
+                </thead>
+                <tbody id="ops-inter-tbody"></tbody>
+              </table>
+            </div>
+            <div class="exec-pager">
+              <span id="ops-inter-page-info">Página 1</span>
+              <div class="exec-btn-group">
+                <button id="ops-inter-prev" class="exec-btn" type="button">Anterior</button>
+                <button id="ops-inter-next" class="exec-btn" type="button">Siguiente</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- APARTADO 2 SEPARADO: Mapa Interactivo de Usuarios Activos -->
+        <section class="exec-tab-panel" id="tab-map" hidden>
+          <article class="exec-card" id="exec-map-section">
+            <div class="exec-card-head">
+              <div>
+                <span class="exec-kicker">EXPLORADOR GEOGRÁFICO INDEPENDIENTE</span>
+                <h2>Mapa interactivo de usuarios activos</h2>
+                <p class="exec-muted-note" id="exec-map-kicker-stats">Calculando usuarios activos visibles y protegidos…</p>
+              </div>
+              <div class="exec-btn-group">
+                <button id="exec-map-zoom-btn" class="exec-btn" type="button">Vista global</button>
+                <button id="exec-map-all-btn" class="exec-btn exec-btn-accent" type="button">Ver todos los activos</button>
+              </div>
+            </div>
+
+            <div class="exec-map-layout">
+              <div class="exec-map-canvas-wrap">
+                <svg id="exec-map-svg" class="exec-map-svg" viewBox="130 95 405 320" role="img" aria-label="Mapa interactivo de usuarios activos">
+                  <rect class="exec-map-ocean" x="0" y="0" width="1000" height="500"/>
+                  <g class="exec-map-grid">
+                    <line x1="0" y1="125" x2="1000" y2="125"/><line x1="0" y1="250" x2="1000" y2="250"/><line x1="0" y1="375" x2="1000" y2="375"/>
+                    <line x1="250" y1="0" x2="250" y2="500"/><line x1="500" y1="0" x2="500" y2="500"/><line x1="750" y1="0" x2="750" y2="500"/>
+                  </g>
+                  <g class="exec-map-continents">
+                    <path d="M41.7,72.2 L111.1,58.3 L236.1,55.6 L283.3,75.0 L347.2,105.6 L313.9,125.0 L294.4,136.9 L277.8,161.1 L277.2,178.3 L270.8,167.2 L252.8,166.7 L235.3,167.5 L229.2,178.3 L233.1,196.7 L248.6,195.0 L258.1,190.3 L255.0,198.6 L267.5,208.3 L269.4,222.2 L279.2,225.0 L277.8,227.2 L256.9,213.9 L243.9,209.7 L222.5,203.3 L207.8,192.8 L194.4,186.1 L181.9,162.5 L174.7,159.7 L165.3,154.4 L155.0,133.9 L153.6,115.6 L122.2,88.9 L77.8,83.3 Z"/>
+                    <path d="M283.9,226.4 L292.2,219.4 L305.6,216.7 L327.8,220.8 L361.1,245.8 L402.8,266.1 L393.1,286.1 L380.0,313.6 L351.4,343.6 L337.8,346.1 L340.3,355.6 L319.4,369.4 L311.1,402.2 L300.0,397.2 L295.8,366.7 L301.1,341.7 L286.1,283.6 L274.2,263.1 L277.8,247.2 Z"/>
+                    <path d="M474.4,147.2 L474.2,130.6 L495.0,129.4 L487.5,115.6 L505.6,108.3 L523.6,100.0 L527.8,90.3 L513.9,80.6 L544.4,56.9 L577.8,52.8 L583.3,83.3 L605.6,97.2 L611.1,122.2 L580.6,136.1 L565.3,144.4 L544.4,144.4 L534.7,133.6 L525.0,126.7 L508.9,132.2 L498.9,140.3 L485.0,149.7 Z"/>
+                    <path d="M484.7,110.8 L483.3,88.9 L494.4,90.3 L504.2,104.2 Z"/>
+                    <path d="M483.9,150.6 L527.8,146.7 L590.3,163.3 L619.4,215.0 L642.2,216.9 L612.5,280.6 L577.8,341.7 L551.1,344.4 L533.3,294.4 L525.0,238.9 L477.8,237.5 L451.4,209.2 L463.9,172.2 Z"/>
+                    <path d="M605.6,97.2 L680.0,70.0 L835.0,75.0 L910.0,115.0 L860.0,165.0 L805.0,210.0 L750.0,245.0 L705.0,230.0 L650.0,200.0 L595.0,160.0 L590.0,135.0 Z"/>
+                    <path d="M815.0,295.0 L885.0,290.0 L925.0,335.0 L895.0,375.0 L820.0,360.0 Z"/>
+                  </g>
+                  <g id="exec-map-pins"></g>
+                </svg>
+                <div id="exec-map-chips" class="exec-map-chips"></div>
+              </div>
+
+              <div class="exec-map-panel">
+                <div class="exec-map-panel-head">
+                  <div>
+                    <strong id="exec-map-title">Haz clic en el mapa o en un marcador</strong>
+                    <small id="exec-map-subtitle">Explora los miembros activos por ciudad o visualiza a todos los activos.</small>
+                  </div>
+                  <span id="exec-map-count" class="exec-count-pill">0 activos</span>
+                </div>
+                <div class="exec-filters-bar exec-mb-10">
+                  <input id="f-map-search" class="exec-input" type="search" placeholder="Buscar activo por alias, especie o ciudad…">
+                  <select id="f-map-platform" class="exec-select"><option value="">Todas las plataformas</option></select>
+                  <select id="f-map-artist" class="exec-select">
+                    <option value="">Todos los perfiles</option>
+                    <option value="true">Solo artistas</option>
+                  </select>
+                </div>
+                <div id="exec-map-users" class="exec-map-user-list"></div>
+                <div class="exec-pager">
+                  <span id="exec-map-page-info">Página 1</span>
+                  <div class="exec-btn-group">
+                    <button id="exec-map-prev" class="exec-btn" type="button">Anterior</button>
+                    <button id="exec-map-next" class="exec-btn" type="button">Siguiente</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- APARTADO 3: Privacidad y Padrón -->
+        <section class="exec-tab-panel" id="tab-privacy" hidden>
+          <article class="exec-card exec-mb-18">
+            <div class="exec-privacy-hero">
+              <img class="exec-shield-img" src="/static/images/privacy-shield.jpg" alt="Escudo de protección de datos personales">
+              <div class="exec-privacy-intro">
+                <span class="exec-kicker">CUMPLIMIENTO Y CONFIANZA (RGPD)</span>
+                <h2>Control de privacidad por miembro</h2>
+                <p id="exec-privacy-summary">Verificando reglas de privacidad y anonimización geográfica sobre DataStax Astra DB…</p>
+                <div class="exec-btn-group">
+                  <button id="ops-u1-btn" class="exec-btn" type="button">Ejemplo con permiso (U000001)</button>
+                  <button id="ops-u4-btn" class="exec-btn exec-btn-accent" type="button">Ejemplo protegido (U000004)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="exec-filters-bar">
+              <input id="f-user-q" class="exec-input" type="search" placeholder="Buscar miembro por nombre, código, interés, especie o país visible…">
+              <select id="f-user-status" class="exec-select">
+                <option value="">Todos los estados</option>
+                <option value="activo">Activos</option>
+                <option value="en_riesgo">En seguimiento / riesgo</option>
+                <option value="inactivo">Inactivos</option>
+              </select>
+              <select id="f-user-consent" class="exec-select">
+                <option value="">Toda configuración de privacidad</option>
+                <option value="false">Solo privacidad protegida</option>
+                <option value="true">Solo ubicación autorizada</option>
+              </select>
+            </div>
+            <div id="ops-rgpd-cards" class="exec-privacy-grid"></div>
+          </article>
+
+          <article class="exec-card">
+            <div class="exec-card-head">
+              <div>
+                <span class="exec-kicker">PADRÓN DE COMUNIDAD</span>
+                <h2>Miembros registrados y nivel de actividad</h2>
+              </div>
+              <span class="exec-count-pill" id="ops-user-count">0 miembros</span>
+            </div>
+            <div class="exec-table-wrap">
+              <table class="exec-table">
+                <thead>
+                  <tr><th>Miembro</th><th>Estado</th><th>Plataforma</th><th>Perfil y edad</th><th>Actividad (30d)</th><th>Privacidad</th><th>Acción</th></tr>
+                </thead>
+                <tbody id="ops-user-tbody"></tbody>
+              </table>
+            </div>
+            <div class="exec-pager">
+              <span id="ops-user-page-info">Página 1</span>
+              <div class="exec-btn-group">
+                <button id="ops-user-prev" class="exec-btn" type="button">Anterior</button>
+                <button id="ops-user-next" class="exec-btn" type="button">Siguiente</button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- APARTADO 4: Tendencias, Eventos, Moderación y Horarios -->
+        <section class="exec-tab-panel" id="tab-signals" hidden>
+          <article class="exec-card exec-segment-banner exec-mb-18">
+            <img class="exec-hub-img" src="/static/images/community-hub.jpg" alt="Red de segmentos e intereses comunitarios">
+            <div>
+              <span class="exec-kicker">EVENTOS, MODERACIÓN Y HÁBITOS</span>
+              <h2>Pulso de temas, tipos de participación, intereses y horarios</h2>
+              <p>Analiza patrones por dispositivo, mes, tipo de evento, etiquetas frecuentes e intereses declarados. Haz clic en cualquier barra, etiqueta o recuadro horario para filtrar el historial.</p>
+            </div>
+          </article>
+
+          <div class="exec-two-col exec-mb-18">
+            <article class="exec-card">
+              <div class="exec-card-head">
+                <div><span class="exec-kicker">PARTICIPACIÓN POR FORMATO Y MEDIO</span><h2>Tipos de interacción y dispositivos</h2></div>
+              </div>
+              <div id="ops-type-bars" class="exec-bar-list exec-mb-18"></div>
+              <div class="exec-card-head exec-mt-8"><div><h2>Dispositivos de acceso</h2></div></div>
+              <div id="ops-device-bars" class="exec-bar-list exec-mb-18"></div>
+              <div class="exec-card-head exec-mt-8"><div><h2>Evolución mensual (UTC)</h2></div></div>
+              <div id="ops-month-bars" class="exec-bar-list"></div>
+            </article>
+
+            <article class="exec-card">
+              <div class="exec-card-head">
+                <div><span class="exec-kicker">MODERACIÓN, EVENTOS E INTERESES</span><h2>Temas e intereses principales</h2></div>
+              </div>
+              <div id="ops-topic-bars" class="exec-bar-list exec-mb-18"></div>
+              <div class="exec-card-head exec-mt-8"><div><h2>Intereses del padrón</h2></div></div>
+              <div id="ops-interest-bars" class="exec-bar-list exec-mb-18"></div>
+              <div class="exec-card-head exec-mt-8"><div><h2>Etiquetas frecuentes</h2></div></div>
+              <div id="ops-tag-pills" class="exec-pills-wrap"></div>
+            </article>
+          </div>
+
+          <article class="exec-card">
+            <div class="exec-card-head">
+              <div><span class="exec-kicker">MAPA DE CALOR SEMANAL</span><h2>Horarios de mayor actividad (hora UTC)</h2></div>
+              <span class="exec-muted-note" id="ops-heat-hint">Selecciona cualquier recuadro horario para filtrar publicaciones</span>
+            </div>
+            <div class="exec-scroll-x"><div id="ops-heatmap" class="exec-heatmap"></div></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Ficha lateral legible -->
+  <div id="ops-drawer-backdrop" class="exec-drawer-backdrop" hidden></div>
+  <aside id="ops-drawer" class="exec-drawer" hidden>
+    <div class="exec-drawer-head">
+      <div>
+        <span class="exec-kicker" id="ops-drawer-kicker">FICHA DE REGISTRO</span>
+        <h3 id="ops-drawer-title" class="exec-drawer-title">Detalle</h3>
+      </div>
+      <button id="ops-drawer-close" class="exec-btn" type="button">Cerrar</button>
+    </div>
+    <div class="exec-drawer-body">
+      <div id="ops-drawer-fields" class="exec-detail-grid"></div>
+      <div id="ops-drawer-story" class="exec-detail-story" hidden></div>
+      <details class="exec-tech-details">
+        <summary>Referencia de registro y datos técnicos</summary>
+        <div class="exec-tech-actions">
+          <button id="ops-drawer-copy-id" class="exec-btn exec-btn-accent" type="button">Copiar ID</button>
+          <button id="ops-drawer-copy" class="exec-btn" type="button">Copiar JSON</button>
+        </div>
+        <pre id="ops-drawer-json" class="exec-json-pre"></pre>
+      </details>
+    </div>
+  </aside>
+</body>
+</html>

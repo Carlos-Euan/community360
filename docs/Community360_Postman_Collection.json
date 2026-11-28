@@ -1,0 +1,323 @@
+{
+  "info": {
+    "name": "COMMUNITY 360 — API REST + CRUD + WebSocket",
+    "_postman_id": "community360-fase4-5-collection",
+    "description": "Colección automatizada CRUD para COMMUNITY 360 (Fases 3, 4, 5 y 6).\n\nPara usar en Postman:\n1. Importa este archivo (y opcionalmente Community360.postman_environment.json).\n2. Ya trae un {{token}} válido pre-cargado; si expira tras 8 h, ejecuta '1. AUTH - Login Admin' para renovarlo automáticamente.\n3. Para ver mensajes WebSocket en vivo, abre una pestaña WebSocket hacia: ws://127.0.0.1:8000/ws?token={{token}}",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": ".eJyrVspMUbJSSkzJzcxT0lEqLU4tykvMTUUSKsrPQXBrAXmAD5E.awoDIQ.fOScNwdVwhh5Pn0BYWFxYTu0K4E" },
+    { "key": "last_interaction_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. AUTH - Login Admin (POST /api/auth/login)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Login exitoso (HTTP 200)', function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test('Rol admin y access_token presente', function () {",
+              "  pm.expect(data.role).to.eql('admin');",
+              "  pm.expect(data.access_token).to.be.a('string').and.not.empty;",
+              "});",
+              "pm.collectionVariables.set('token', data.access_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Community360admin!\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "2. AUTH - Sesión actual (GET /api/auth/me)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Sesión autenticada (HTTP 200)', function () { pm.response.to.have.status(200); });",
+              "pm.test('Usuario admin confirmado', function () {",
+              "  pm.expect(pm.response.json().username).to.eql('admin');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/auth/me"
+      }
+    },
+    {
+      "name": "3. ANALYTICS - Métricas históricas (GET /api/analytics)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Analytics responde HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const data = pm.response.json();",
+              "pm.test('Conteos reales de Astra DB', function () {",
+              "  pm.expect(data.users.total).to.be.at.least(1068);",
+              "  pm.expect(data.interactions.total).to.be.at.least(207);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/analytics"
+      }
+    },
+    {
+      "name": "4. CREATE - Nueva interacción + RGPD + WS (POST /api/interactions)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Interacción creada (HTTP 201)', function () { pm.response.to.have.status(201); });",
+              "const created = pm.response.json();",
+              "pm.test('Cumplimiento RGPD: geografía redactada a null para U000004', function () {",
+              "  pm.expect(created.id_interaccion).to.be.a('string').and.not.empty;",
+              "  pm.expect(created.pais).to.eql(null);",
+              "  pm.expect(created.ciudad).to.eql(null);",
+              "  pm.expect(created.etiquetas).to.eql(['arte', 'en_vivo', 'postman']);",
+              "});",
+              "pm.collectionVariables.set('last_interaction_id', created.id_interaccion);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_usuario\": \"U000004\",\n  \"timestamp\": \"2026-11-27T22:15:00Z\",\n  \"canal\": \"Discord\",\n  \"tipo\": \"mensaje\",\n  \"texto\": \"Nueva interacción enviada en vivo desde Postman\",\n  \"tema\": \"arte_comisiones\",\n  \"sentimiento\": 0.92,\n  \"idioma\": \"es\",\n  \"pais\": \"México\",\n  \"ciudad\": \"Monterrey\",\n  \"dispositivo\": \"Web\",\n  \"longitud_texto\": 49,\n  \"reacciones_recibidas\": 5,\n  \"etiquetas\": [\"arte\", \"en_vivo\", \"postman\"]\n}"
+        },
+        "url": "{{baseUrl}}/api/interactions"
+      }
+    },
+    {
+      "name": "5. READ - Consultar interacción creada (GET /api/interactions/{id})",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Consulta por ID exitosa (HTTP 200)', function () { pm.response.to.have.status(200); });",
+              "const doc = pm.response.json();",
+              "pm.test('Coincide id_interaccion y canal Discord', function () {",
+              "  pm.expect(doc.id_interaccion).to.eql(pm.collectionVariables.get('last_interaction_id'));",
+              "  pm.expect(doc.canal).to.eql('Discord');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/interactions/{{last_interaction_id}}"
+      }
+    },
+    {
+      "name": "6. READ - Listar interacciones (GET /api/interactions)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Listado exitoso (HTTP 200)', function () { pm.response.to.have.status(200); });",
+              "const res = pm.response.json();",
+              "pm.test('Incluye arreglo items y total', function () {",
+              "  pm.expect(res.items).to.be.an('array');",
+              "  pm.expect(res.total).to.be.at.least(208);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/interactions?limit=10&offset=0"
+      }
+    },
+    {
+      "name": "7. UPDATE (PATCH) - Modificar parcial + WS (PATCH /api/interactions/{id})",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Actualización PATCH exitosa (HTTP 200)', function () { pm.response.to.have.status(200); });",
+              "const doc = pm.response.json();",
+              "pm.test('Campos actualizados correctamente', function () {",
+              "  pm.expect(doc.reacciones_recibidas).to.eql(14);",
+              "  pm.expect(doc.sentimiento).to.eql(0.98);",
+              "  pm.expect(doc.etiquetas).to.eql(['arte', 'actualizado']);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"texto\": \"Interacción actualizada desde Postman vía PATCH\",\n  \"sentimiento\": 0.98,\n  \"reacciones_recibidas\": 14,\n  \"etiquetas\": [\"arte\", \"actualizado\"]\n}"
+        },
+        "url": "{{baseUrl}}/api/interactions/{{last_interaction_id}}"
+      }
+    },
+    {
+      "name": "8. UPDATE (PUT) - Modificar + WS (PUT /api/interactions/{id})",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Actualización PUT exitosa (HTTP 200)', function () { pm.response.to.have.status(200); });",
+              "const doc = pm.response.json();",
+              "pm.test('Reacciones actualizadas a 20', function () {",
+              "  pm.expect(doc.reacciones_recibidas).to.eql(20);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reacciones_recibidas\": 20,\n  \"sentimiento\": 0.85\n}"
+        },
+        "url": "{{baseUrl}}/api/interactions/{{last_interaction_id}}"
+      }
+    },
+    {
+      "name": "9. DELETE - Eliminar interacción + WS (DELETE /api/interactions/{id})",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Eliminación exitosa (HTTP 204)', function () { pm.response.to.have.status(204); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/interactions/{{last_interaction_id}}"
+      }
+    },
+    {
+      "name": "10. VERIFY DELETE - Confirmar 404 tras eliminar (GET /api/interactions/{id})",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Registro eliminado ya no existe (HTTP 404)', function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/interactions/{{last_interaction_id}}"
+      }
+    },
+    {
+      "name": "11. VALIDACIÓN 422 - Usuario inexistente (POST /api/interactions)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Rechaza id_usuario inexistente (HTTP 422)', function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_usuario\": \"U_NO_EXISTE\",\n  \"timestamp\": \"2026-11-27T22:15:00Z\",\n  \"canal\": \"Discord\"\n}"
+        },
+        "url": "{{baseUrl}}/api/interactions"
+      }
+    },
+    {
+      "name": "12. PRIVACIDAD RGPD - Consultar U000004 (GET /api/users?q=U000004)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Consulta RGPD exitosa (HTTP 200)', function () { pm.response.to.have.status(200); });",
+              "const u = pm.response.json().items[0];",
+              "pm.test('Los 6 campos geográficos son null', function () {",
+              "  ['pais', 'estado', 'ciudad', 'latitud', 'longitud', 'zona_horaria'].forEach((f) => {",
+              "    pm.expect(u[f]).to.eql(null);",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/users?q=U000004"
+      }
+    }
+  ]
+}
